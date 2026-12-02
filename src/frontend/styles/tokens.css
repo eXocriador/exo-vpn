@@ -1,0 +1,160 @@
+/* ============================================================================
+   EXO-VPN — design tokens
+   A calm console: neutral graphite surfaces, one restrained accent,
+   Inter for prose and UI, mono reserved for machine values (keys, IPs, config).
+
+   Dark is :root; light overrides the colour roles under [data-theme="light"].
+   public/theme.js writes the attribute before first paint. Every colour in the
+   panel is a token here (tests/theme.test.ts holds the line and the contrast).
+   ========================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces — neutral graphite, no hue cast */
+  --bg-base: #0b0c0e;
+  --bg-surface: #141619;
+  --bg-surface-2: #1a1d21;
+  --bg-inset: #0e1012;
+  --bg-input: #0e1012;
+  --btn-bg: #1a1d21;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --bg-active: rgba(255, 255, 255, 0.07);
+  --bg-bar: rgba(11, 12, 14, 0.85);
+  --bg-selected: #23272d;
+  --btn-hover: #22262b;
+  --btn-active: #1d2126;
+  --skeleton-hi: #23272c;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --qr-paper: #ffffff;
+  --scroll-thumb: rgba(255, 255, 255, 0.1);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.18);
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-control: rgba(255, 255, 255, 0.35);
+  --border-focus: rgba(52, 211, 153, 0.55);
+
+  /* Text */
+  --text: #e8eaed;
+  --text-muted: #9aa1aa;
+  --text-dim: #868d97;
+
+  /* Accent — used only for status, focus and primary actions */
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-active: #2bbd88;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --accent-border: rgba(52, 211, 153, 0.28);
+  --accent-ink: #06281e;
+
+  /* Semantic */
+  --danger: #f87171;
+  --danger-hover: #fca5a5;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.28);
+  --danger-line: rgba(248, 113, 113, 0.4);
+  --danger-ink: #3a0d0d;
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  /* Dots, rules and chip outlines: no text sits on it, so it can stay bright where --warn must darken. */
+  --warn-mark: #fbbf24;
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.12);
+  --info-border: rgba(96, 165, 250, 0.28);
+
+  /* A primary action that cannot run yet: dark fades the mint, light goes neutral (faded emerald under white ink is unreadable). */
+  --primary-disabled-bg: #34d399;
+  --primary-disabled-ink: #06281e;
+  --primary-disabled-opacity: 0.45;
+
+  /* The select chevron is drawn by the stylesheet, so it carries its own colour (--text-muted). */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa1aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* Type */
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Radius */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-full: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  --ring: 0 0 0 3px rgba(52, 211, 153, 0.18);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Light — the same console in daylight: hue-free greys, white raised panels,
+   the accent and the semantic colours taken to their deep shades so they hold
+   AA on white. Primary actions flip to deep emerald with white ink. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-base: #f2f3f5;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f7f8f9;
+  --bg-inset: #f5f6f7;
+  --bg-input: #ffffff;
+  --btn-bg: #ffffff;
+  --bg-hover: rgba(17, 19, 22, 0.045);
+  --bg-active: rgba(17, 19, 22, 0.07);
+  --bg-bar: rgba(242, 243, 245, 0.86);
+  --bg-selected: #ffffff;
+  --btn-hover: #eceef1;
+  --btn-active: #e4e7ea;
+  --skeleton-hi: #e6e8eb;
+  --scrim: rgba(17, 19, 22, 0.36);
+  --qr-paper: #ffffff;
+  --scroll-thumb: rgba(17, 19, 22, 0.16);
+  --scroll-thumb-hover: rgba(17, 19, 22, 0.28);
+
+  --border: rgba(17, 19, 22, 0.1);
+  --border-strong: rgba(17, 19, 22, 0.17);
+  --border-control: rgba(17, 19, 22, 0.5);
+  --border-focus: #047857;
+
+  --text: #121417;
+  --text-muted: #4b5159;
+  --text-dim: #5f656e;
+
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-active: #064e3b;
+  --accent-soft: rgba(4, 120, 87, 0.1);
+  --accent-border: rgba(4, 120, 87, 0.3);
+  --accent-ink: #ffffff;
+
+  --danger: #b42318;
+  --danger-hover: #912018;
+  --danger-soft: rgba(180, 35, 24, 0.08);
+  --danger-border: rgba(180, 35, 24, 0.28);
+  --danger-line: rgba(180, 35, 24, 0.4);
+  --danger-ink: #ffffff;
+  --warn: #8a5200;
+  --warn-soft: #fdf1d6;
+  --warn-mark: #c96a00;
+  --info: #1d55c4;
+  --info-soft: rgba(29, 85, 196, 0.08);
+  --info-border: rgba(29, 85, 196, 0.26);
+
+  --primary-disabled-bg: #e4e7ea;
+  --primary-disabled-ink: #5f656e;
+  --primary-disabled-opacity: 1;
+
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234b5159' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  --shadow-sm: 0 1px 2px rgba(17, 19, 22, 0.07);
+  --shadow: 0 4px 16px rgba(17, 19, 22, 0.08);
+  --shadow-lg: 0 24px 60px rgba(17, 19, 22, 0.16);
+
+  --ring: 0 0 0 3px rgba(4, 120, 87, 0.2);
+}

@@ -1,0 +1,20 @@
+# Node modules
+node_modules/
+
+# Production builds
+dist/
+dist/public/
+dist/backend/
+
+# Database files
+data/
+*.sqlite
+
+# macOS files
+.DS_Store
+
+# Local environments
+.env
+.env.local
+.env.production
+.healthcheck.state

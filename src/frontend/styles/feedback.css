@@ -1,0 +1,190 @@
+/* Empty states, loading, dialogs and the config/QR view. */
+
+/* ---------------------------------------------------------- empty state -- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 24px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r);
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: var(--r);
+  background: var(--bg-active);
+  color: var(--text-muted);
+}
+
+.empty-title {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.empty-text {
+  max-width: 380px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------- loading -- */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-2) 25%,
+    var(--skeleton-hi) 37%,
+    var(--bg-surface-2) 63%
+  );
+  background-size: 400% 100%;
+  border-radius: var(--r-sm);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton-card {
+  height: 178px;
+  border-radius: var(--r);
+}
+
+.center-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 100vh;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+/* --------------------------------------------------------------- dialog -- */
+
+dialog {
+  width: min(440px, calc(100vw - 32px));
+  margin: auto; /* the `* { margin: 0 }` reset would otherwise pin it top-left */
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+dialog::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+  animation: dialog-in 0.18s var(--ease);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.dialog-wide {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog-title {
+  font-size: 15px;
+}
+
+.dialog-body {
+  padding: 20px;
+  max-height: min(64vh, 560px);
+  overflow-y: auto;
+}
+
+.dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-inset);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+
+/* --------------------------------------------------------- config / QR -- */
+
+.qr-frame {
+  display: grid;
+  place-items: center;
+  width: 208px;
+  height: 208px;
+  margin: 0 auto;
+  padding: 12px;
+  background: var(--qr-paper);
+  border-radius: var(--r);
+}
+
+.qr-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.qr-frame.is-loading {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.code-block {
+  position: relative;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.code-block pre {
+  max-height: 190px;
+  padding: 12px 14px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.code-block-empty {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  color: var(--text-dim);
+  font-size: 13px;
+}

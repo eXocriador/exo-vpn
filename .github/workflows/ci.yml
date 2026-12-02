@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only token; no job needs a secret.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint, typecheck, test, build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      # Integration tests boot the real server in mock mode: wg and xray are not on the runner's PATH.
+      - run: npm test
+      - run: npm run build
+
+  audit:
+    name: dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # What ships in the image: any known advisory fails.
+      - run: npm audit --omit=dev
+      # Build and test tools: high and critical fail.
+      - run: npm audit --audit-level high
+
+  image:
+    name: image and start
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t exo-vpn .
+      # The image starts with the shipped compose capabilities and answers its liveness probe.
+      - name: start
+        run: |
+          docker run -d --name vpn --cap-drop ALL --cap-add NET_ADMIN --sysctl net.ipv4.ip_forward=1 exo-vpn
+          for i in $(seq 1 30); do
+            if docker exec vpn node -e "fetch('http://127.0.0.1:3000/health/live').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"; then
+              docker logs vpn 2>&1 | grep -q 'password:' && exit 0
+            fi
+            sleep 2
+          done
+          docker logs vpn
+          exit 1
+      - name: compose file
+        run: cp .env.example .env && docker compose config -q

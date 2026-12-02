@@ -1,0 +1,33 @@
+{
+  // Correctness everywhere, plus the React hook rules and the accessibility rules that apply to this panel.
+  // A rule is off only with its reason here, or inline (`oxlint-disable-next-line <rule>` under a line saying why).
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": ["dist/**", "node_modules/**"],
+  "plugins": ["react", "jsx-a11y", "typescript", "oxc", "node"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "warn",
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/anchor-is-valid": "error",
+    "jsx-a11y/aria-props": "error",
+    "jsx-a11y/aria-role": "error",
+    "jsx-a11y/click-events-have-key-events": "error",
+    "jsx-a11y/control-has-associated-label": "error",
+    "jsx-a11y/html-has-lang": "error",
+    "jsx-a11y/label-has-associated-control": ["error", { "depth": 3 }],
+    "jsx-a11y/no-autofocus": "error",
+    "jsx-a11y/no-noninteractive-element-interactions": "error",
+    "jsx-a11y/no-static-element-interactions": "error",
+    "jsx-a11y/role-has-required-aria-props": "error",
+    "jsx-a11y/tabindex-no-positive": "error",
+    // The panel's segmented controls and radio groups are ARIA widgets whose look a native fieldset cannot carry.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // React Compiler lints: the compiler is not used here.
+    "react/purity": "off",
+    "react/set-state-in-effect": "off",
+    "react/refs": "off"
+  }
+}

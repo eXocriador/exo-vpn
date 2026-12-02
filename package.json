@@ -1,0 +1,56 @@
+{
+  "name": "exo-vpn",
+  "version": "1.1.0",
+  "description": "Self-hosted WireGuard and VLESS+REALITY VPN node with a web panel",
+  "main": "dist/backend/index.js",
+  "scripts": {
+    "dev:backend": "tsx watch src/backend/index.ts",
+    "dev:frontend": "vite",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:frontend": "vite build",
+    "build:backend": "tsc -p tsconfig.backend.json",
+    "build": "npm run build:frontend && npm run build:backend",
+    "start": "NODE_ENV=production node dist/backend/index.js",
+    "test": "npm run build:backend && tsx --test tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.backend.json --noEmit && tsc -p tsconfig.json && tsc -p tsconfig.tests.json",
+    "lint": "oxlint"
+  },
+  "keywords": [
+    "wireguard",
+    "vless",
+    "reality",
+    "xray",
+    "vpn",
+    "self-hosted"
+  ],
+  "author": "eXocriador",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@sentry/node": "10.76.2",
+    "dotenv": "^18.0.7",
+    "express": "^5.3.0",
+    "jose": "6.2.15",
+    "openid-client": "6.8.9",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.6",
+    "lucide-react": "^1.55.0",
+    "oxlint": "1.95.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

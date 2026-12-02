@@ -1,0 +1,10 @@
+# Allow-list: the build context is what the image needs and nothing else (no .env, data, .git or host node_modules).
+*
+!package.json
+!package-lock.json
+!LICENSE
+!tsconfig*.json
+!vite.config.ts
+!.oxlintrc.json
+!src/
+!tests/

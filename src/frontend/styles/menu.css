@@ -1,0 +1,109 @@
+/* Theme menu: an icon button and the small menu it opens. */
+
+.theme-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The glyph turns in when the mode changes (keyed by mode). */
+.theme-menu-glyph {
+  animation: glyph-in 0.18s var(--ease-out) backwards;
+}
+
+@keyframes glyph-in {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.7);
+  }
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 168px;
+  padding: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  transform-origin: top right;
+  animation: menu-in 0.18s var(--ease-out) backwards;
+}
+
+.menu.is-closing {
+  animation: menu-out 0.12s var(--ease-in) forwards;
+  pointer-events: none;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+
+/* Outer radius 10 = item radius 6 + padding 4. */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s var(--ease-out), color 0.12s var(--ease-out),
+    transform 0.08s var(--ease-out);
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.menu-item:focus-visible {
+  outline-offset: -2px;
+}
+
+.menu-item:active {
+  transform: scale(0.97);
+}
+
+.menu-item[aria-checked="true"] {
+  color: var(--text);
+}
+
+.menu-item-check {
+  margin-left: auto;
+  color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .menu-item {
+    height: 40px;
+  }
+}
+
+/* The theme switch crossfades through a view transition; keep it short. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+}
