@@ -140,6 +140,35 @@ pre {
   }
 }
 
+/* The hover hint (ui/tooltip.tsx): a popover in the top layer, placed by script. The reduced-motion rule above stops
+   its fade. */
+.tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: 16rem;
+  overflow: visible;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  box-shadow: var(--shadow);
+  animation: tooltip-in 0.18s var(--ease-out) backwards;
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Read by screen readers, not shown. */
 .visually-hidden {
   position: absolute;

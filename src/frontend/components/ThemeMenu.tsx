@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { THEME_MODES, useShownTheme, useThemeMode, type ThemeMode } from '../lib/theme';
+import { Tooltip } from '../ui/tooltip';
 
 const ICON = { system: Monitor, light: Sun, dark: Moon } as const;
 const LABEL = { system: 'theme.system', light: 'theme.light', dark: 'theme.dark' } as const;
@@ -72,18 +73,19 @@ export function ThemeMenu() {
 
   return (
     <div className="theme-menu" ref={wrapRef}>
-      <button
-        ref={buttonRef}
-        type="button"
-        className="btn btn-ghost btn-sm btn-icon"
-        aria-haspopup="menu"
-        aria-expanded={state === 'open'}
-        aria-label={name}
-        title={name}
-        onClick={() => (state === 'open' ? close(false) : setState('open'))}
-      >
-        <Icon key={shown} size={15} className="theme-menu-glyph" aria-hidden="true" />
-      </button>
+      <Tooltip text={name}>
+        <button
+          ref={buttonRef}
+          type="button"
+          className="btn btn-ghost btn-sm btn-icon"
+          aria-haspopup="menu"
+          aria-expanded={state === 'open'}
+          aria-label={name}
+          onClick={() => (state === 'open' ? close(false) : setState('open'))}
+        >
+          <Icon key={shown} size={15} className="theme-menu-glyph" aria-hidden="true" />
+        </button>
+      </Tooltip>
 
       {state !== 'closed' && (
         <div

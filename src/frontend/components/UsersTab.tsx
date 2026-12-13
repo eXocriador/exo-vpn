@@ -3,6 +3,7 @@ import { useI18n } from '../i18n';
 import { formatDate } from '../lib/format';
 import type { AccountStatus, UserProfile } from '../types';
 import { StatusPill } from './ui';
+import { Tooltip } from '../ui/tooltip';
 
 interface Props {
   users: UserProfile[];
@@ -104,15 +105,16 @@ export function UsersTab({ users, currentUser, onSetStatus, onDelete }: Props) {
                       )}
 
                       {!isSelf && (
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-icon btn-danger"
-                          onClick={() => onDelete(user)}
-                          aria-label={t('users.deleteTitle')}
-                          title={t('users.deleteTitle')}
-                        >
-                          <Trash2 size={14} />
-                        </button>
+                        <Tooltip text={t('users.deleteTitle')}>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-icon btn-danger"
+                            onClick={() => onDelete(user)}
+                            aria-label={t('users.deleteTitle')}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </Tooltip>
                       )}
                     </div>
                   </td>

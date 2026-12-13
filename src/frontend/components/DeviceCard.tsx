@@ -15,6 +15,7 @@ import { useI18n } from '../i18n';
 import { formatBytes, formatRelative } from '../lib/format';
 import type { LagLevel, Peer } from '../types';
 import { StatusPill } from './ui';
+import { Tooltip } from '../ui/tooltip';
 
 const LAG_LEVELS: LagLevel[] = ['off', 'light', 'heavy', 'broken'];
 
@@ -102,25 +103,27 @@ export function DeviceCard({ peer, showOwner, canUnlock, onShowConfig, onToggle,
       </div>
 
       {onLag && !isVless && isEnabled && (
-        <div className="device-lag" data-on={peer.lag !== 'off' || undefined} title={t('device.lagHint')}>
-          <div className="fact-label">
-            <AudioLines size={11} />
-            {t('device.lag')}
+        <Tooltip text={t('device.lagHint')}>
+          <div className="device-lag" data-on={peer.lag !== 'off' || undefined}>
+            <div className="fact-label">
+              <AudioLines size={11} />
+              {t('device.lag')}
+            </div>
+            <div className="segmented segmented-sm" role="group" aria-label={t('device.lag')}>
+              {LAG_LEVELS.map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  className="segmented-item"
+                  aria-pressed={peer.lag === level}
+                  onClick={() => peer.lag !== level && onLag(peer, level)}
+                >
+                  {t(`lag.${level}`)}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="segmented segmented-sm" role="group" aria-label={t('device.lag')}>
-            {LAG_LEVELS.map((level) => (
-              <button
-                key={level}
-                type="button"
-                className="segmented-item"
-                aria-pressed={peer.lag === level}
-                onClick={() => peer.lag !== level && onLag(peer, level)}
-              >
-                {t(`lag.${level}`)}
-              </button>
-            ))}
-          </div>
-        </div>
+        </Tooltip>
       )}
 
       <div className="device-actions">
@@ -128,25 +131,27 @@ export function DeviceCard({ peer, showOwner, canUnlock, onShowConfig, onToggle,
           <QrCode size={14} />
           {t('device.config')}
         </button>
-        <button
-          type="button"
-          className="btn btn-sm"
-          onClick={() => onToggle(peer)}
-          disabled={!isEnabled && peer.locked && !canUnlock}
-          title={t(!isEnabled && peer.locked && !canUnlock ? 'device.locked' : isEnabled ? 'device.disable' : 'device.enable')}
-        >
-          <Power size={14} />
-          {t(isEnabled ? 'device.disable' : 'device.enable')}
-        </button>
-        <button
-          type="button"
-          className="btn btn-sm btn-icon btn-danger"
-          onClick={() => onDelete(peer)}
-          aria-label={t('device.deleteTitle')}
-          title={t('device.deleteTitle')}
-        >
-          <Trash2 size={14} />
-        </button>
+        <Tooltip text={t(!isEnabled && peer.locked && !canUnlock ? 'device.locked' : isEnabled ? 'device.disable' : 'device.enable')}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => onToggle(peer)}
+            disabled={!isEnabled && peer.locked && !canUnlock}
+          >
+            <Power size={14} />
+            {t(isEnabled ? 'device.disable' : 'device.enable')}
+          </button>
+        </Tooltip>
+        <Tooltip text={t('device.deleteTitle')}>
+          <button
+            type="button"
+            className="btn btn-sm btn-icon btn-danger"
+            onClick={() => onDelete(peer)}
+            aria-label={t('device.deleteTitle')}
+          >
+            <Trash2 size={14} />
+          </button>
+        </Tooltip>
       </div>
     </article>
   );
