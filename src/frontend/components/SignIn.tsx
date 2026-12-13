@@ -72,7 +72,6 @@ export function SignIn({ ssoError, onSignedIn }: Props) {
           <h1 className="visually-hidden">{t('auth.signInTitle')}</h1>
           <Brand large />
           <p className="auth-sub signin-tagline">{t('auth.signInSub')}</p>
-          <p className="mono signin-host">{window.location.host}</p>
         </div>
 
         {error && <Alert tone="error">{t(error.key as 'error.generic', { minutes: error.minutes ?? 0 })}</Alert>}
@@ -149,6 +148,8 @@ export function SignIn({ ssoError, onSignedIn }: Props) {
           </div>
         )}
       </div>
+
+      <p className="mono signin-host">{window.location.host}</p>
 
       <div className="auth-prefs">
         <LangSwitch />

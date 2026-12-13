@@ -135,8 +135,10 @@ export function DeviceCard({ peer, showOwner, canUnlock, onShowConfig, onToggle,
           <button
             type="button"
             className="btn btn-sm"
-            onClick={() => onToggle(peer)}
-            disabled={!isEnabled && peer.locked && !canUnlock}
+            onClick={() => {
+              if (isEnabled || !peer.locked || canUnlock) onToggle(peer);
+            }}
+            aria-disabled={(!isEnabled && peer.locked && !canUnlock) || undefined}
           >
             <Power size={14} />
             {t(isEnabled ? 'device.disable' : 'device.enable')}

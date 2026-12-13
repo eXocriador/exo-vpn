@@ -19,7 +19,7 @@ const STATUS_TONE = {
 } as const;
 
 export function UsersTab({ users, currentUser, onSetStatus, onDelete }: Props) {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
 
   return (
     <section className="fade-in">
@@ -55,13 +55,15 @@ export function UsersTab({ users, currentUser, onSetStatus, onDelete }: Props) {
                     )}
                   </td>
 
-                  <td>{t(user.role === 'admin' ? 'role.admin' : 'role.user')}</td>
+                  <td data-label={t('users.colRole')}>{t(user.role === 'admin' ? 'role.admin' : 'role.user')}</td>
 
-                  <td>
+                  <td data-label={t('users.colStatus')}>
                     <StatusPill tone={STATUS_TONE[user.status]} label={t(`status.${user.status}`)} />
                   </td>
 
-                  <td className="muted tnum">{formatDate(user.created_at, lang)}</td>
+                  <td className="muted tnum" data-label={t('users.colCreated')}>
+                    {formatDate(user.created_at)}
+                  </td>
 
                   <td>
                     <div className="table-actions">

@@ -20,7 +20,7 @@ import { SettingsTab } from './components/SettingsTab';
 import { StatsRow } from './components/StatsRow';
 import { TopBar } from './components/TopBar';
 import { UsersTab } from './components/UsersTab';
-import { Brand, ConfirmDialog, Spinner, type ConfirmRequest } from './components/ui';
+import { ConfirmDialog, type ConfirmRequest } from './components/ui';
 
 const REFRESH_INTERVAL_MS = 10_000;
 
@@ -300,17 +300,8 @@ export default function App() {
 
   /* ------------------------------------------------------------- render -- */
 
-  if (user === undefined) {
-    return (
-      <div className="center-note">
-        <Brand large />
-        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Spinner size={15} />
-          {t('auth.authorizing')}
-        </span>
-      </div>
-    );
-  }
+  // index.html's boot mark stands in until the session answers.
+  if (user === undefined) return null;
 
   if (user === null) {
     return <SignIn ssoError={ssoError} onSignedIn={setUser} />;
@@ -328,7 +319,7 @@ export default function App() {
       <TopBar user={user} refreshing={refreshing} onRefresh={loadAll} onSignOut={signOut} />
 
       <main className="page">
-        <StatsRow peers={peers} status={serverStatus} />
+        <StatsRow peers={peers} status={serverStatus} loaded={dataLoaded} />
 
         <div className="tabs" role="tablist">
           <Tab id="devices" active={activeTab} onSelect={setActiveTab} label={t('tab.devices')} />

@@ -8,7 +8,7 @@ export function Brand({ large = false }: { large?: boolean }) {
   return (
     <span className={large ? 'brand brand-lg' : 'brand'}>
       <span className="brand-mark" aria-hidden="true">
-        <ShieldGlyph size={large ? 19 : 15} />
+        <ShieldGlyph size={large ? 25 : 15} />
       </span>
       EXO-VPN
     </span>

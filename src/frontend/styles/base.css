@@ -181,3 +181,24 @@ pre {
   white-space: nowrap;
   border: 0;
 }
+
+/* The boot mark beside #root: nothing for 800 ms, then the mark, gone with the first frame. */
+@keyframes boot-in {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-boot] {
+  position: fixed;
+  inset: 0;
+  width: 40px;
+  height: 40px;
+  margin: auto;
+  pointer-events: none;
+  animation: boot-in 240ms var(--ease-out) 800ms backwards;
+}
+
+#root:not(:empty) ~ [data-boot] {
+  display: none;
+}

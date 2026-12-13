@@ -33,15 +33,13 @@ export function formatRelative(timestamp: number, t: Translate): string {
   return t('time.daysAgo', { n: Math.floor(diff / 86400) });
 }
 
-export function formatDate(value: string | undefined, lang: string): string {
+/** `13.12.2026`, the house date in both languages; anything unreadable is `—`. */
+export function formatDate(value: string | undefined): string {
   if (!value) return '—';
   const date = new Date(value.includes('T') ? value : value.replace(' ', 'T') + 'Z');
   if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleDateString(lang === 'uk' ? 'uk-UA' : 'en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${two(date.getDate())}.${two(date.getMonth() + 1)}.${date.getFullYear()}`;
 }
 
 /** Safe filename for the downloaded WireGuard config. */

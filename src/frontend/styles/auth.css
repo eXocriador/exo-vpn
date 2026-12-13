@@ -3,12 +3,14 @@
 /* ---------------------------------------------------------- auth screen -- */
 
 .auth {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  gap: 16px;
   min-height: 100vh;
-  padding: max(24px, 14vh) 24px 24px;
+  padding: 72px 24px 40px;
 }
 
 .auth-card {
@@ -21,16 +23,12 @@
 }
 
 .auth-prefs {
+  position: absolute;
+  top: 16px;
+  right: 16px;
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-/* Below the card the menu opens upward. */
-.auth-prefs .menu {
-  top: auto;
-  bottom: calc(100% + 6px);
-  transform-origin: bottom right;
 }
 
 .auth-card-wide {
@@ -99,14 +97,14 @@
 }
 
 .brand-lg {
-  font-size: 17px;
-  gap: 11px;
+  font-size: 22px;
+  gap: 12px;
 }
 
 .brand-lg .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
 }
 
 /* ---------------------------------------------------------- sign-in -- */
@@ -117,7 +115,6 @@
 }
 
 .signin-host {
-  margin-top: 6px;
   font-size: 12.5px;
   color: var(--text-dim);
   overflow-wrap: anywhere;

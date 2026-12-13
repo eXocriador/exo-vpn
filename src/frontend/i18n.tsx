@@ -33,7 +33,6 @@ const uk = {
   'theme.dark': 'Темна',
 
   'auth.signIn': 'Увійти',
-  'auth.authorizing': 'Перевіряємо сесію…',
 
   'pending.title': 'Обліковий запис очікує підтвердження',
   'pending.body':
@@ -44,7 +43,7 @@ const uk = {
   'stats.sent': 'Надіслано',
   'stats.received': 'Отримано',
   'stats.uptime': 'Аптайм сервера',
-  'stats.ofActive': 'з {count} активних',
+  'stats.ofActive': 'з {count} увімкнених',
   'stats.today': 'сьогодні',
 
   'tab.devices': 'Пристрої',
@@ -291,7 +290,6 @@ const en: Record<Key, string> = {
   'theme.dark': 'Dark',
 
   'auth.signIn': 'Sign in',
-  'auth.authorizing': 'Checking your session…',
 
   'pending.title': 'Account awaiting approval',
   'pending.body':
@@ -302,7 +300,7 @@ const en: Record<Key, string> = {
   'stats.sent': 'Sent',
   'stats.received': 'Received',
   'stats.uptime': 'Server uptime',
-  'stats.ofActive': 'of {count} active',
+  'stats.ofActive': 'of {count} enabled',
   'stats.today': 'today',
 
   'tab.devices': 'Devices',

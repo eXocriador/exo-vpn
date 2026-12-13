@@ -7,9 +7,11 @@ import type { Peer, ServerStatus } from '../types';
 interface Props {
   peers: Peer[];
   status: ServerStatus | null;
+  /** Until the first load answers, a count of nothing is not a zero. */
+  loaded: boolean;
 }
 
-export function StatsRow({ peers, status }: Props) {
+export function StatsRow({ peers, status, loaded }: Props) {
   const { t } = useI18n();
 
   const activeCount = peers.filter((peer) => peer.status === 'enabled').length;
@@ -23,18 +25,18 @@ export function StatsRow({ peers, status }: Props) {
   return (
     <section className="stats">
       <Stat icon={<Wifi size={14} />} label={t('stats.devicesOnline')}>
-        {onlineCount}
-        <span className="stat-value-sub"> {t('stats.ofActive', { count: activeCount })}</span>
+        {loaded ? onlineCount : '—'}
+        {loaded && <span className="stat-value-sub"> {t('stats.ofActive', { count: activeCount })}</span>}
       </Stat>
 
       <Stat icon={<ArrowUp size={14} />} label={t('stats.sent')}>
-        {formatBytes(sent, t)}
-        <span className="stat-value-sub"> {t('stats.today')}</span>
+        {loaded ? formatBytes(sent, t) : '—'}
+        {loaded && <span className="stat-value-sub"> {t('stats.today')}</span>}
       </Stat>
 
       <Stat icon={<ArrowDown size={14} />} label={t('stats.received')}>
-        {formatBytes(received, t)}
-        <span className="stat-value-sub"> {t('stats.today')}</span>
+        {loaded ? formatBytes(received, t) : '—'}
+        {loaded && <span className="stat-value-sub"> {t('stats.today')}</span>}
       </Stat>
 
       <Stat icon={<Clock size={14} />} label={t('stats.uptime')}>

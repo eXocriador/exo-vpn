@@ -71,6 +71,54 @@
     grid-template-columns: 1fr;
   }
 
+  /* The users table as cards: each cell a labelled line, the actions under them. */
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    white-space: normal;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table td {
+    padding: 3px 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--text-dim);
+  }
+
+  .table td:last-child {
+    padding-top: 8px;
+    text-align: left;
+  }
+
+  .table-actions {
+    justify-content: flex-start;
+  }
+
   .dialog-foot {
     flex-wrap: wrap;
   }
