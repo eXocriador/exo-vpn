@@ -17,6 +17,10 @@ updates:
     groups:
       images:
         patterns: ["*"]
+    # Node 25 is a non-LTS line: stay on 24 LTS until 26 LTS.
+    ignore:
+      - dependency-name: node
+        versions: ["25.x"]
 
   - package-ecosystem: docker-compose
     directory: /
