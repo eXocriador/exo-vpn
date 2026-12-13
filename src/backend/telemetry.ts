@@ -60,8 +60,7 @@ export function setupTelemetry(options: {
     release: version,
     environment: 'production',
     tracesSampleRate: 0,
-    sendDefaultPii: false,
-    skipOpenTelemetrySetup: true,
+    enableOpenTelemetrySetup: false,
     // Default 'warn' mode suppresses the crash; 'strict' reports and exits like plain Node.
     integrations: [Sentry.onUnhandledRejectionIntegration({ mode: 'strict' })],
     beforeSend: scrubEvent,

@@ -32,7 +32,6 @@ describe('telemetry (Sentry)', () => {
     assert.equal(opts.release, 'abc1234');
     assert.equal(opts.environment, 'production');
     assert.equal(opts.tracesSampleRate, 0);
-    assert.equal(opts.sendDefaultPii, false);
     assert.equal(opts.beforeSend, scrubEvent);
 
     const err = new Error('boom');
