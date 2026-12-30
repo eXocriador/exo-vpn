@@ -5,13 +5,13 @@
 # Production dependencies only; the runtime copies them from here.
 # --ignore-scripts: no dependency needs its install script (esbuild's postinstall only re-checks the binary its
 # platform package already ships; fsevents is macOS-only), so none runs.
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS deps
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
 # The tests run the real server in mock mode (no wg or xray on PATH), so this stage needs nothing but node.
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS builder
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
@@ -20,9 +20,9 @@ RUN npm run lint && npm run typecheck && npm test && npm run build
 
 # Xray is a static Go binary: lifting it out of the upstream image is enough. Pinned, because a REALITY node is no
 # place to discover a protocol change by accident.
-FROM teddysun/xray:26.11.9@sha256:b3e117b834878d1e12f91e7b16270db104c2f0e5f0effbc0ece9088c473b5393 AS xray
+FROM teddysun/xray:26.12.22@sha256:f34084936b83dd51476dde7f011edf0e769f331ec9faf1c065bfa8ea23860d1b AS xray
 
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS runtime
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS runtime
 # OS fixes newer than the base digest, then the data-plane tools.
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
